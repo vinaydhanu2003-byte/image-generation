@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate stunning AI images with advanced artificial intelligence">
+    <title>ImageForge AI - Create Stunning Images</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="logo-text">AI Image Studio</span>
+            </div>
+            <div class="header-badge">AI-Powered Creation</div>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="hero-title">
+                    Create Stunning Images with
+                    <span class="gradient-text">AI Magic</span>
+                </h1>
+                <p class="hero-subtitle">Transform your imagination into reality with cutting-edge AI technology</p>
+            </div>
+
+            <div class="generator-card">
+                <div class="input-group">
+                    <label for="prompt" class="input-label">
+                        <svg class="label-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Describe Your Vision
+                    </label>
+                    <textarea id="prompt" class="prompt-input"
+                        placeholder="A futuristic city with flying cars at sunset, cyberpunk style, neon lights..."
+                        rows="4"></textarea>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="btn-text">Generate Image</span>
+                    <div class="btn-shimmer"></div>
+                </button>
+
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <lottie-player id="tictactoeAnimation" background="transparent" speed="1"
+                        style="width: 300px; height: 300px;" loop autoplay>
+                    </lottie-player>
+                    <p class="loading-text">Creating your masterpiece...</p>
+                    <div class="cool-facts">
+                        <div class="fact-icon">💡</div>
+                        <p id="factText" class="fact-text">Did you know?</p>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="error-message hidden">
+                    <svg class="error-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span id="errorText"></span>
+                </div>
+            </div>
+
+            <div id="imageGallery" class="image-gallery hidden">
+                <h2 class="gallery-title">Your Creation</h2>
+                <div class="image-container">
+                    <img id="generatedImage" class="generated-image" alt="AI Generated Image">
+                    <div class="image-actions">
+                        <button id="downloadBtn" class="action-btn">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Built with ❤️ using AI Technology</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
